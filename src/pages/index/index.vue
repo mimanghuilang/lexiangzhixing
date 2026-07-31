@@ -48,7 +48,7 @@
     <BottomSheet v-model:snap="snap" :dark="theme.dark">
       <view class="search-row">
         <view class="search" :class="{ dark: theme.dark }">
-          <text class="search__qr" @tap="showQR = true">▣</text>
+          <text class="search__qr" @tap="onScanCode">▣</text>
           <input
             v-model="searchText"
             class="search__input"
@@ -158,7 +158,6 @@
       @select="switchService"
     />
     <MyProfileSheet v-if="showProfile" :dark="theme.dark" @close="showProfile = false" />
-    <QrScanOverlay v-if="showQR" @close="showQR = false" />
     <BatteryManagerSheet v-if="showBatteryMgr" :dark="theme.dark" @close="showBatteryMgr = false" />
     <VehicleManagerSheet v-if="showVehicleMgr" :dark="theme.dark" @close="showVehicleMgr = false" />
     <TestRideSheet v-if="showTestRide" :dark="theme.dark" @close="showTestRide = false" />
@@ -179,7 +178,6 @@ import BottomSheet from '@/components/BottomSheet.vue'
 import MapCanvas from '@/components/MapCanvas.vue'
 import MyProfileSheet from '@/components/MyProfileSheet.vue'
 import PointCallout from '@/components/PointCallout.vue'
-import QrScanOverlay from '@/components/QrScanOverlay.vue'
 import RideStationSheet from '@/components/RideStationSheet.vue'
 import RiderRecruitSheet from '@/components/RiderRecruitSheet.vue'
 import ServiceSwitchSheet from '@/components/ServiceSwitchSheet.vue'
@@ -213,7 +211,6 @@ const navigating = ref(false)
 
 const showServiceSwitch = ref(false)
 const showProfile = ref(false)
-const showQR = ref(false)
 const showBatteryMgr = ref(false)
 const showVehicleMgr = ref(false)
 const showTestRide = ref(false)
@@ -272,6 +269,27 @@ const onNavigate = () => {
 
 const onLocate = () => {
   mapRef.value?.moveToUser()
+}
+
+const onScanCode = () => {
+  uni.scanCode({
+    onlyFromCamera: false,
+    scanType: ['qrCode', 'barCode'],
+    success: (res) => {
+      const code = (res.result || '').trim()
+      if (!code) {
+        uni.showToast({ title: '未识别到有效内容', icon: 'none' })
+        return
+      }
+      searchText.value = code
+      uni.showToast({ title: '扫码成功', icon: 'success' })
+    },
+    fail: (err) => {
+      const msg = err.errMsg || ''
+      if (msg.includes('cancel') || msg.includes('取消')) return
+      uni.showToast({ title: '扫码失败', icon: 'none' })
+    },
+  })
 }
 
 const onMic = () => {
