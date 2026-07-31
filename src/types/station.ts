@@ -15,8 +15,8 @@ export interface Station {
   hours: string
   rating: number
   reviews: number
-  x: number
-  y: number
+  latitude: number
+  longitude: number
   tags: string[]
 }
 
@@ -24,8 +24,8 @@ export interface MapPoint {
   id: string
   name: string
   sub: string
-  x: number
-  y: number
+  latitude: number
+  longitude: number
   status: PointStatus
   count?: number
   avail?: number
@@ -82,3 +82,23 @@ export interface UserVehicle {
 }
 
 export type SheetSnap = 'peek' | 'half' | 'full'
+
+/** uni-app map marker */
+export interface UniMapMarker {
+  id: number
+  latitude: number
+  longitude: number
+  title?: string
+  iconPath: string
+  width: number
+  height: number
+  callout?: {
+    content: string
+    display: 'BYCLICK' | 'ALWAYS'
+    padding?: number
+    borderRadius?: number
+    fontSize?: number
+    color?: string
+    bgColor?: string
+  }
+}

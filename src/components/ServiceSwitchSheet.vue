@@ -21,8 +21,8 @@
         </view>
       </view>
       <view class="panel__attr">
-        <text class="panel__attr-main">🗺️ 高德地图</text>
-        <text class="panel__attr-sub">和其他数据提供商</text>
+        <text class="panel__attr-main">🗺️ 腾讯地图</text>
+        <text class="panel__attr-sub">位置服务由腾讯地图提供</text>
       </view>
     </view>
   </view>

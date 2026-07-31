@@ -1,10 +1,10 @@
 <template>
   <view class="home" :class="{ dark: theme.dark }">
     <MapCanvas
-      :dark="theme.dark"
+      ref="mapRef"
       :points="points"
       :color="meta.color"
-      :icon="meta.icon"
+      :pin="meta.pin"
       :selected-id="selectedId"
       @select="onSelectPoint"
     />
@@ -201,6 +201,7 @@ const SNAPS: Record<SheetSnap, number> = { peek: 89, half: 48, full: 9 }
 const theme = useThemeStore()
 const snap = ref<SheetSnap>('peek')
 const snapTop = computed(() => SNAPS[snap.value])
+const mapRef = ref<{ moveToUser: () => void } | null>(null)
 
 const activeService = ref<ServiceId>('swap')
 const selectedId = ref<string | null>(null)
@@ -270,7 +271,7 @@ const onNavigate = () => {
 }
 
 const onLocate = () => {
-  uni.showToast({ title: '已定位到当前位置', icon: 'none' })
+  mapRef.value?.moveToUser()
 }
 
 const onMic = () => {

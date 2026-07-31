@@ -1,51 +1,51 @@
 import type { MapPoint, OrderItem, ServiceId, Station, UserBattery, UserVehicle } from '@/types/station'
 
 export const STATIONS: Station[] = [
-  { id: 's1', name: '朝阳门换电站', address: '朝阳区朝阳门外大街1号', distance: '280m', distanceM: 280, available: 8, total: 12, batteryLevel: 91, waitTime: '无需等待', hours: '24小时', rating: 4.9, reviews: 312, x: 52, y: 38, tags: ['24h', '快速换电'] },
-  { id: 's2', name: '国贸换电站', address: '朝阳区建国门外大街1号', distance: '640m', distanceM: 640, available: 3, total: 10, batteryLevel: 78, waitTime: '约5分钟', hours: '06:00–22:00', rating: 4.7, reviews: 198, x: 68, y: 55, tags: ['停车方便'] },
-  { id: 's3', name: '三里屯换电站', address: '朝阳区工人体育场北路4号', distance: '1.1km', distanceM: 1100, available: 11, total: 14, batteryLevel: 96, waitTime: '无需等待', hours: '24小时', rating: 4.8, reviews: 421, x: 33, y: 28, tags: ['24h', '容量大'] },
-  { id: 's4', name: '东直门换电站', address: '东城区东直门外大街2号', distance: '1.5km', distanceM: 1500, available: 0, total: 8, batteryLevel: 0, waitTime: '暂时关闭', hours: '07:00–21:00', rating: 4.5, reviews: 87, x: 44, y: 18, tags: ['维护中'] },
-  { id: 's5', name: '望京换电站', address: '朝阳区望京街道阜通东大街6号', distance: '2.3km', distanceM: 2300, available: 6, total: 10, batteryLevel: 85, waitTime: '无需等待', hours: '24小时', rating: 4.6, reviews: 156, x: 80, y: 22, tags: ['24h'] },
-  { id: 's6', name: '团结湖换电站', address: '朝阳区团结湖中路甲10号', distance: '900m', distanceM: 900, available: 5, total: 8, batteryLevel: 82, waitTime: '约2分钟', hours: '06:30–22:30', rating: 4.7, reviews: 203, x: 60, y: 42, tags: ['停车方便'] },
+  { id: 's1', name: '朝阳门换电站', address: '朝阳区朝阳门外大街1号', distance: '280m', distanceM: 280, available: 8, total: 12, batteryLevel: 91, waitTime: '无需等待', hours: '24小时', rating: 4.9, reviews: 312, latitude: 39.92491, longitude: 116.43458, tags: ['24h', '快速换电'] },
+  { id: 's2', name: '国贸换电站', address: '朝阳区建国门外大街1号', distance: '640m', distanceM: 640, available: 3, total: 10, batteryLevel: 78, waitTime: '约5分钟', hours: '06:00–22:00', rating: 4.7, reviews: 198, latitude: 39.90872, longitude: 116.46025, tags: ['停车方便'] },
+  { id: 's3', name: '三里屯换电站', address: '朝阳区工人体育场北路4号', distance: '1.1km', distanceM: 1100, available: 11, total: 14, batteryLevel: 96, waitTime: '无需等待', hours: '24小时', rating: 4.8, reviews: 421, latitude: 39.93735, longitude: 116.45427, tags: ['24h', '容量大'] },
+  { id: 's4', name: '东直门换电站', address: '东城区东直门外大街2号', distance: '1.5km', distanceM: 1500, available: 0, total: 8, batteryLevel: 0, waitTime: '暂时关闭', hours: '07:00–21:00', rating: 4.5, reviews: 87, latitude: 39.94115, longitude: 116.43398, tags: ['维护中'] },
+  { id: 's5', name: '望京换电站', address: '朝阳区望京街道阜通东大街6号', distance: '2.3km', distanceM: 2300, available: 6, total: 10, batteryLevel: 85, waitTime: '无需等待', hours: '24小时', rating: 4.6, reviews: 156, latitude: 39.99598, longitude: 116.48055, tags: ['24h'] },
+  { id: 's6', name: '团结湖换电站', address: '朝阳区团结湖中路甲10号', distance: '900m', distanceM: 900, available: 5, total: 8, batteryLevel: 82, waitTime: '约2分钟', hours: '06:30–22:30', rating: 4.7, reviews: 203, latitude: 39.93348, longitude: 116.46148, tags: ['停车方便'] },
 ]
 
 export const SERVICE_POINTS: Record<ServiceId, MapPoint[]> = {
   swap: [
-    { id: 's1', name: '朝阳门换电站', sub: '8块可用', x: 52, y: 38, status: 'open', count: 8 },
-    { id: 's2', name: '国贸换电站', sub: '3块可用', x: 68, y: 55, status: 'busy', count: 3 },
-    { id: 's3', name: '三里屯换电站', sub: '11块可用', x: 33, y: 28, status: 'open', count: 11 },
-    { id: 's4', name: '东直门换电站', sub: '维护中', x: 44, y: 18, status: 'closed', count: 0 },
-    { id: 's5', name: '望京换电站', sub: '6块可用', x: 80, y: 22, status: 'open', count: 6 },
-    { id: 's6', name: '团结湖换电站', sub: '5块可用', x: 60, y: 42, status: 'busy', count: 5 },
+    { id: 's1', name: '朝阳门换电站', sub: '8块可用', latitude: 39.92491, longitude: 116.43458, status: 'open', count: 8 },
+    { id: 's2', name: '国贸换电站', sub: '3块可用', latitude: 39.90872, longitude: 116.46025, status: 'busy', count: 3 },
+    { id: 's3', name: '三里屯换电站', sub: '11块可用', latitude: 39.93735, longitude: 116.45427, status: 'open', count: 11 },
+    { id: 's4', name: '东直门换电站', sub: '维护中', latitude: 39.94115, longitude: 116.43398, status: 'closed', count: 0 },
+    { id: 's5', name: '望京换电站', sub: '6块可用', latitude: 39.99598, longitude: 116.48055, status: 'open', count: 6 },
+    { id: 's6', name: '团结湖换电站', sub: '5块可用', latitude: 39.93348, longitude: 116.46148, status: 'busy', count: 5 },
   ],
   charge: [
-    { id: 'c1', name: '三元桥快充站', sub: '12/16桩空闲', x: 72, y: 32, status: 'open', avail: 12, total: 16 },
-    { id: 'c2', name: '建国门快充站', sub: '4/12桩空闲', x: 60, y: 60, status: 'busy', avail: 4, total: 12 },
-    { id: 'c3', name: '东直门快充站', sub: '8/10桩空闲', x: 42, y: 24, status: 'open', avail: 8, total: 10 },
-    { id: 'c4', name: '朝外快充站', sub: '满载', x: 56, y: 46, status: 'closed', avail: 0, total: 8 },
-    { id: 'c5', name: '酒仙桥快充站', sub: '16/20桩空闲', x: 84, y: 40, status: 'open', avail: 16, total: 20 },
+    { id: 'c1', name: '三元桥快充站', sub: '12/16桩空闲', latitude: 39.9612, longitude: 116.4569, status: 'open', avail: 12, total: 16 },
+    { id: 'c2', name: '建国门快充站', sub: '4/12桩空闲', latitude: 39.9085, longitude: 116.4355, status: 'busy', avail: 4, total: 12 },
+    { id: 'c3', name: '东直门快充站', sub: '8/10桩空闲', latitude: 39.9415, longitude: 116.436, status: 'open', avail: 8, total: 10 },
+    { id: 'c4', name: '朝外快充站', sub: '满载', latitude: 39.9235, longitude: 116.443, status: 'closed', avail: 0, total: 8 },
+    { id: 'c5', name: '酒仙桥快充站', sub: '16/20桩空闲', latitude: 39.9788, longitude: 116.4895, status: 'open', avail: 16, total: 20 },
   ],
   ride: [
-    { id: 'r1', name: '三里屯长租站', sub: '5辆可借', x: 35, y: 32, status: 'open', count: 5, longRent: true },
-    { id: 'r2', name: '工体北路取车点', sub: '2辆可借', x: 28, y: 42, status: 'busy', count: 2 },
-    { id: 'r3', name: '国贸桥长租站', sub: '8辆可借', x: 66, y: 50, status: 'open', count: 8, longRent: true },
-    { id: 'r4', name: '望京SOHO取车点', sub: '3辆可借', x: 78, y: 28, status: 'open', count: 3 },
-    { id: 'r5', name: '东直门取车点', sub: '暂停服务', x: 46, y: 22, status: 'closed', count: 0 },
-    { id: 'r6', name: '朝阳公园长租站', sub: '6辆可借', x: 74, y: 44, status: 'open', count: 6, longRent: true },
+    { id: 'r1', name: '三里屯长租站', sub: '5辆可借', latitude: 39.936, longitude: 116.452, status: 'open', count: 5, longRent: true },
+    { id: 'r2', name: '工体北路取车点', sub: '2辆可借', latitude: 39.933, longitude: 116.447, status: 'busy', count: 2 },
+    { id: 'r3', name: '国贸桥长租站', sub: '8辆可借', latitude: 39.91, longitude: 116.462, status: 'open', count: 8, longRent: true },
+    { id: 'r4', name: '望京SOHO取车点', sub: '3辆可借', latitude: 39.9965, longitude: 116.481, status: 'open', count: 3 },
+    { id: 'r5', name: '东直门取车点', sub: '暂停服务', latitude: 39.94, longitude: 116.4345, status: 'closed', count: 0 },
+    { id: 'r6', name: '朝阳公园长租站', sub: '6辆可借', latitude: 39.946, longitude: 116.482, status: 'open', count: 6, longRent: true },
   ],
   club: [
-    { id: 'b1', name: '朝阳驿站', sub: '今日活动', x: 54, y: 34, status: 'open' },
-    { id: 'b2', name: '国贸骑手站', sub: '招募中', x: 70, y: 58, status: 'open' },
-    { id: 'b3', name: '望京服务中心', sub: '培训中', x: 82, y: 26, status: 'busy' },
-    { id: 'b4', name: '东城服务站', sub: '已关闭', x: 38, y: 20, status: 'closed' },
+    { id: 'b1', name: '朝阳驿站', sub: '今日活动', latitude: 39.926, longitude: 116.443, status: 'open' },
+    { id: 'b2', name: '国贸骑手站', sub: '招募中', latitude: 39.909, longitude: 116.461, status: 'open' },
+    { id: 'b3', name: '望京服务中心', sub: '培训中', latitude: 39.997, longitude: 116.479, status: 'busy' },
+    { id: 'b4', name: '东城服务站', sub: '已关闭', latitude: 39.938, longitude: 116.422, status: 'closed' },
   ],
 }
 
-export const SERVICE_META: Record<ServiceId, { color: string; icon: string; label: string }> = {
-  swap: { color: '#007aff', icon: '🔋', label: '换电补能' },
-  charge: { color: '#ff9500', icon: '⚡', label: '快充补能' },
-  ride: { color: '#34c759', icon: '🏍️', label: '智享乐行' },
-  club: { color: '#af52de', icon: '🛋️', label: '骑手驿站' },
+export const SERVICE_META: Record<ServiceId, { color: string; icon: string; label: string; pin: string }> = {
+  swap: { color: '#007aff', icon: '🔋', label: '换电补能', pin: '/static/markers/pin-blue.png' },
+  charge: { color: '#ff9500', icon: '⚡', label: '快充补能', pin: '/static/markers/pin-orange.png' },
+  ride: { color: '#34c759', icon: '🏍️', label: '智享乐行', pin: '/static/markers/pin-green.png' },
+  club: { color: '#af52de', icon: '🛋️', label: '骑手驿站', pin: '/static/markers/pin-purple.png' },
 }
 
 export const SERVICE_ITEMS: { id: ServiceId; icon: string; label: string }[] = [

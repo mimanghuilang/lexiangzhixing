@@ -54,7 +54,24 @@
         "setting" : {
             "urlCheck" : false
         },
-        "usingComponents" : true
+        "usingComponents" : true,
+        "permission" : {
+            "scope.userLocation" : {
+                "desc" : "用于在地图上展示附近换电站与定位"
+            }
+        },
+        "requiredPrivateInfos" : [
+            "getLocation"
+        ]
+    },
+    "h5" : {
+        "sdkConfigs" : {
+            "maps" : {
+                "qqmap" : {
+                    "key" : "Q6VBZ-DDVWQ-7YP5Z-2KYUD-REKFF-5KF6X"
+                }
+            }
+        }
     },
     "mp-alipay" : {
         "usingComponents" : true
