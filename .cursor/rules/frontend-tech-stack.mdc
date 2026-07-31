@@ -1,20 +1,21 @@
 ---
-description: 前端技术栈基线（Node/pnpm/Vite/Vue/TS）
+description: 前端技术栈基线（uni-app / Vue3 / Vite / TS）
 alwaysApply: true
 ---
 
 # 前端技术栈规范
 
-来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+本仓库为 **uni-app** 多端项目，默认对齐以下栈：
 
 - 引擎：Node >= 22
-- 包管理器：pnpm >= 10（不要用 npm/yarn 装依赖）
-- 构建工具：Vite >= 7
-- 框架：Vue >= 3
-- 语言：TypeScript >= 5
+- 包管理器：pnpm（不要用 npm/yarn 装依赖）
+- 框架：uni-app + Vue >= 3
+- 构建：Vite（版本跟随 `@dcloudio/vite-plugin-uni`，勿擅自升到与官方模板不兼容的大版本）
+- 语言：TypeScript
 - CSS 预处理器：SCSS
 - 状态管理：Pinia
-- 路由：Vue Router
-- UI 库：按项目选择（自研组件库 / Element Plus / Vant）
+- 路由：`pages.json`（不要引入 Vue Router）
+- 网络请求：优先 `uni.request` 封装（放 `src/api/`）；不要默认上 axios，除非明确需要且已评估多端兼容
+- UI：优先 uni-app 内置组件 / 官方扩展组件；按项目再选 uview-plus、wot-design-uni 等
 
-生成或改动代码时默认对齐以上栈；不要引入与现有栈冲突的替代方案，除非用户明确要求。
+生成或改动代码时默认对齐以上栈；不要引入与现有栈冲突的替代方案（如 Vue Router、仅 Web 的 Element Plus），除非用户明确要求。

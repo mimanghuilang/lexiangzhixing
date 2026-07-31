@@ -19,7 +19,7 @@ alwaysApply: false
 - 顺序：`template` → `script` → `style`
 - 组件名 PascalCase，与文件名一致（`UserProfile.vue`）；模板中亦用 PascalCase（`<UserProfile />`）
 - `<script setup lang="ts">`；样式优先 `<style scoped lang="scss">`
-- 目录分类见 `frontend-naming` / `common-components`；页面组件放 `views/`
+- 目录分类见 `frontend-naming`；页面放 `src/pages/`（与 `pages.json` 一致），可复用组件放 `src/components/`
 - `<script setup>` 内建议顺序：导入 → 类型 → composables / store → props·emits → 响应式状态 → computed → methods → 生命周期
 
 ## 文件体量

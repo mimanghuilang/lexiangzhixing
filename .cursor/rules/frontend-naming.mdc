@@ -1,12 +1,10 @@
 ---
-description: 前端文件/目录命名与项目结构约定
+description: 前端文件/目录命名与项目结构约定（uni-app）
 globs: "**/*.{vue,ts,tsx,js,jsx,scss,css}"
 alwaysApply: false
 ---
 
 # 命名与目录规范
-
-来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
 
 ## 大小写
 
@@ -14,21 +12,25 @@ alwaysApply: false
 |------|------|
 | Vue 组件、类、接口、类型 | PascalCase |
 | 变量、函数、方法、实例 | camelCase |
-| 普通文件/文件夹、CSS 类、HTML 属性 | kebab-case |
+| 普通文件/文件夹、CSS 类 | kebab-case |
 | 常量 | UPPER_CASE / UPPER_SNAKE_CASE |
 
-注意：Vue SFC 文件名用 **PascalCase**（如 `UserProfile.vue`）；普通 JS/TS/样式文件用 **kebab-case**（如 `date-utils.ts`、`user-api.ts`）。
+注意：可复用 Vue 组件文件名用 **PascalCase**（如 `UserProfile.vue`）；普通 JS/TS/样式文件用 **kebab-case**（如 `date-utils.ts`、`user-api.ts`）。uni-app **页面**目录与路径跟 `pages.json`，常用 `pages/<name>/<name>.vue`。
 
 ## 组件分类
 
 - 基础：`src/components/base/BaseButton.vue`
 - 业务：`src/components/business/...`
-- 布局：`src/components/layout/AppHeader.vue`
-- 页面：`src/views/<domain>/UserList.vue`
-- 测试：同目录 `__tests__/UserProfile.spec.js`
+- 布局：`src/components/layout/...`（如自定义导航栏）
+- 页面：`src/pages/<route>/index.vue`（或与 pages.json path 一致）
+- 测试：同目录 `__tests__/` 或项目既有约定
 
 ## 主要目录
 
-`assets` / `components` / `views` / `layouts` / `router` / `store` / `utils` / `api` / `hooks` / `types` / `styles`
+`pages` / `components` / `static` / `stores` / `utils` / `api` / `hooks` / `types`
+
+- 路由与窗口表现在 `pages.json`、`manifest.json`
+- 全局样式变量：`uni.scss`
+- 不要新建 Web 式 `src/router/`、`src/views/`、`src/layouts/`，除非用户明确要求
 
 原则：命名清晰、少用冷门缩写；新文件跟随现有项目约定。

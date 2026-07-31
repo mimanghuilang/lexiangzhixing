@@ -32,5 +32,6 @@ alwaysApply: false
 - 大型只读对象用 `shallowRef`；不需要响应式的实例用 `markRaw`
 - 昂贵计算放 `computed` 缓存；列表可用 `v-memo` 减少无效更新
 - 避免在模板里做重计算；列表渲染保证稳定 `:key`
-- 路由页与重型组件用懒加载：`() => import(...)` / `defineAsyncComponent`
-- 大列表考虑虚拟滚动；需保留状态的页用 `KeepAlive`（控制 `include` 范围）
+- 分包与按需注入减少主包体积；重型组件可用 `defineAsyncComponent`（注意小程序端限制）
+- 大列表注意分页与长列表优化；图片用合适尺寸与懒加载（如 `lazy-load`）
+- 避免无必要的全局状态与过大的首屏数据请求

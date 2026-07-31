@@ -1,31 +1,30 @@
 ---
-description: Vue 3 开发总览（API / 路由 / 索引到专项规范）
+description: Vue 3 + uni-app 开发总览（API / 页面路由 / 索引）
 globs: "**/*.{vue,ts,tsx}"
 alwaysApply: false
 ---
 
-# Vue 3 开发规范
+# Vue 3 + uni-app 开发规范
 
-技术栈基线见 `frontend-tech-stack`。组件 / 样式 / 状态 / 性能等以专项规则为准，本文件补 API、路由与总索引。
+技术栈基线见 `frontend-tech-stack`。组件 / 样式 / 状态 / 性能等以专项规则为准。
 
 ## 专项规则索引
 
 | 主题 | 规则 |
 |------|------|
 | 组件编写 | `vue-component-standards` |
-| 公共组件使用 | `common-components` |
 | TypeScript | `typescript-standards` |
 | SCSS | `scss-standards` |
 | Pinia | `state-management` |
 | 命名与目录 | `frontend-naming` |
 | 性能 | `frontend-performance` |
 
-细节实现可配合对应 skill（如 `vue-core`、`vue-pinia`、`vue-axios`、`vue-router`）。
+细节实现可配合 skill（如 `vue-core`、`vue-pinia`）；**不要**按 Web 的 `vue-router` / axios 默认方案改工程。
 
 ## HTTP API
 
-- 优先复用项目已有 API 模块（常见于 `src/api/` 或 `src/apis/`）中的封装方法；**不要在 `.vue` 里直接调 axios**
-- 以当前项目约定的请求封装为准（如 `httpGet` / `httpPost` 或 typed API module）
+- 优先复用 `src/api/` 中的封装；**不要在 `.vue` 里直接散落 `uni.request` / axios**
+- 以项目约定的请求封装为准
 - 常见业务响应形态（若项目已统一则遵循；新建接口对齐此结构）：
 
 ```json
@@ -39,25 +38,23 @@ alwaysApply: false
 ```
 
 - `result.code === 0` → 成功，使用 `data`
-- 非 0 → 用 `result.msg` 做提示，不按成功数据继续业务
-- 响应与错误处理尽量落在 API / 拦截器层，页面只处理业务分支
+- 非 0 → 用 `result.msg` 做提示（如 `uni.showToast`），不按成功数据继续业务
+- 响应与错误处理尽量落在 API 层，页面只处理业务分支
 
-## 路由
+## 页面与路由
 
-- 配置放 `src/router/`；路由组件懒加载：`() => import('@/views/...')`
-- 用 TypeScript 描述路由 meta（标题、鉴权等）
-- 认证 / 权限用全局守卫；单页特殊逻辑可用 `beforeEnter`
-- 更多见 skill `vue-router`
+- 页面注册与导航栏等配置在 `src/pages.json`
+- 跳转用 `uni.navigateTo` / `uni.redirectTo` / `uni.switchTab` / `uni.reLaunch` 等
+- 鉴权可在页面 `onLoad` / `onShow` 或封装拦截逻辑中处理，不要引入 Vue Router
 
-## UI 库
+## UI
 
-- 按项目选用（自研 / Element Plus / Vant），见 `frontend-tech-stack`
-- 能自动导入则不手写组件 import；图标等需显式导入时按项目现有写法
-- 主题与样式优先改 CSS 变量；避免大面积覆盖内部类名（见 `scss-standards`）
-- 表单校验跟所用 UI 库的 Form / rules 类型，不要发明平行校验体系
+- 优先 `<view>` / `<text>` / `<image>` 等 uni 内置组件，以及项目已选 UI 库
+- 样式单位优先 `rpx`；组件内样式用 `<style scoped lang="scss">`
+- 主题与变量优先改 `uni.scss` / CSS 变量
 
 ## Composition API
 
 - 一律 `<script setup lang="ts">` + Composition API（见 `vue-component-standards`）
-- `ref` / `reactive` 管状态，`computed` 派生，`watch` / `watchEffect` 监听
+- 页面生命周期用 `@dcloudio/uni-app` 的 `onLoad` / `onShow` 等
 - 跨页共享状态用 Pinia（`state-management`），单页临时状态留在组件或 composable
