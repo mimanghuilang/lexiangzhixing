@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { onLaunch, onShow, onHide } from "@dcloudio/uni-app";
+import { onLaunch, onShow, onHide } from '@dcloudio/uni-app'
+
 onLaunch(() => {
-  console.log("App Launch");
-});
+  // app launch
+})
 onShow(() => {
-  console.log("App Show");
-});
+  // app show
+})
 onHide(() => {
-  console.log("App Hide");
-});
+  // app hide
+})
 </script>
-<style></style>
+
+<style lang="scss">
+page {
+  background: #f2f2f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+</style>
