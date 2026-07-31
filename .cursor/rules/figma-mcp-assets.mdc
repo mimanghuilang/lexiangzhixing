@@ -1,0 +1,11 @@
+---
+description: Figma MCP 资源处理约定
+alwaysApply: true
+---
+
+# Figma MCP 资源规则
+
+- Figma MCP 会提供 assets 端点，可返回图片和 SVG
+- 若返回 localhost 资源地址，直接使用该地址，不要改成占位图
+- 不要额外安装/引入新的 icon 包；资源应以 Figma 返回内容为准
+- 不要在已有 localhost 资源时自行 invent 占位符

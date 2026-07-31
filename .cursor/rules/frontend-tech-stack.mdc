@@ -1,0 +1,20 @@
+---
+description: 前端技术栈基线（Node/pnpm/Vite/Vue/TS）
+alwaysApply: true
+---
+
+# 前端技术栈规范
+
+来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+
+- 引擎：Node >= 22
+- 包管理器：pnpm >= 10（不要用 npm/yarn 装依赖）
+- 构建工具：Vite >= 7
+- 框架：Vue >= 3
+- 语言：TypeScript >= 5
+- CSS 预处理器：SCSS
+- 状态管理：Pinia
+- 路由：Vue Router
+- UI 库：按项目选择（自研组件库 / Element Plus / Vant）
+
+生成或改动代码时默认对齐以上栈；不要引入与现有栈冲突的替代方案，除非用户明确要求。

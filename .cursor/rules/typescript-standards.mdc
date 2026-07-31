@@ -1,0 +1,45 @@
+---
+description: JavaScript / TypeScript 编码规范
+globs: "**/*.{ts,tsx,js,jsx}"
+alwaysApply: false
+---
+
+# JS / TS 编码规范
+
+来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+
+## 命名
+
+```ts
+// ✅
+const userName = 'John'
+function getUserInfo() {}
+const API_BASE_URL = 'https://api.example.com'
+class UserService {}
+interface UserProfile {}
+type Status = 'loading' | 'success' | 'error'
+enum UserRole { Admin = 'admin', User = 'user' }
+
+// ❌
+const user_name = 'John'
+function GetUserInfo() {}
+```
+
+- 类/组件文件：PascalCase；普通/配置/常量文件：kebab-case
+
+## 结构
+
+1. 导入分组有序（第三方 → 内部别名 → 相对路径）
+2. 类内顺序：属性 → 构造 → 公有方法 → 私有方法 → 静态方法
+3. 函数开头做参数校验；单一职责，避免过长函数
+4. 禁止魔法数字/字符串，抽到具名常量
+
+## 类型与注释
+
+- 用 `interface` 描述对象形状；`type` 用于联合/别名/函数类型
+- 禁止 `any`；未知结构用 `unknown` / `Record<string, unknown>` 等再收窄
+- 函数写明参数与返回类型；异步用 `async/await`，返回 `Promise<T>`
+- 可复用抽象用泛型，必要时加约束（如 `T extends { id: number }`）
+- 重要函数、接口、核心业务写 JSDoc（见 https://www.jsdoc.com.cn/）
+- 注释解释「为什么」，而非复述「做了什么」；临时方案用 `TODO` / `FIXME` 标记
+- 错误要有明确类型与处理路径，不要空 `catch`；对 `unknown` 做类型收窄后再使用

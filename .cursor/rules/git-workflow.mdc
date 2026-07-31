@@ -1,0 +1,27 @@
+---
+description: Git 分支管理与提交前检查清单
+alwaysApply: true
+---
+
+# Git 使用规范
+
+来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+
+## 分支
+
+- `master` / `dev`：**禁止直接 commit**，只用于合并
+- `master`：与线上一致；发布通过后由负责人合并并 push
+- `dev`：提测分支；仅负责人可合并/push
+- 每个特性独立特性分支；开发与修 bug 都只提交到对应特性分支，再通知管理员合入 `dev`
+
+## Commit
+
+- 少量多次；一次提交只覆盖 commit message 所述范围
+- 遵循 [约定式提交](https://www.conventionalcommits.org/zh-hans/v1.0.0/)
+- 提交前：确认分支正确、无多余改动、无遗漏；修 bug 需复盘原因
+
+## Push / 提测前
+
+- 提交记录均属本次任务；确认分支未被他人提测占用
+- 新分支由项目负责人创建
+- 提测前核对关联系统发布顺序、提测说明是否完整，并完成自测（含边界）

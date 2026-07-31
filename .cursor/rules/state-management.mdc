@@ -1,0 +1,79 @@
+---
+description: Pinia 状态管理约定与最佳实践
+globs: "**/*.{ts,tsx,vue}"
+alwaysApply: false
+---
+
+# 状态管理（Pinia）
+
+技术栈约定见 `frontend-tech-stack`；细节可配合项目 skill `vue-pinia`。
+
+## 目录与命名
+
+- Store 放 `src/stores/`（或项目既有 `store/`）；按域分子目录时用 `index.ts` 导出
+- Store id：kebab-case（`'user'`、`'page-editor'`）
+- 导出函数：`useXxxStore`（如 `useUserStore`）
+
+## 定义方式
+
+- 优先 **Setup Store**（`defineStore('id', () => { ... })`）
+- 分区清晰：State → Getters（`computed`）→ Actions
+- 必须 `return` 需要被追踪的 state / getter / action；未 return 的不进 DevTools
+- State 写明确类型；大只读对象可用 `shallowRef`；不需响应式的实例用 `markRaw`
+- Getter 保持纯净，**禁止**在 getter 里改 state
+- Action 命名清晰（`fetchXxx` / `updateXxx` / `removeXxx`），处理异步与错误，必要时返回成功/失败；重要 action 写 JSDoc
+
+```ts
+export const useUserStore = defineStore('user', () => {
+  const user = ref<User | null>(null)
+  const token = ref('')
+
+  const isLoggedIn = computed(() => !!token.value)
+
+  const fetchUser = async () => { /* ... */ }
+  const clear = () => {
+    user.value = null
+    token.value = ''
+  }
+
+  return { user, token, isLoggedIn, fetchUser, clear }
+})
+```
+
+## 组件中使用
+
+```ts
+const userStore = useUserStore()
+// ✅ state / getter 用 storeToRefs
+const { user, isLoggedIn } = storeToRefs(userStore)
+// ✅ action 可直接解构或通过 store 调用
+const { fetchUser } = userStore
+```
+
+- ❌ 直接解构 state/getter（会丢响应式）
+- ❌ 在组件里直接赋值改 state；应走 action（或团队明确允许的 `$patch`）
+- 不要在模块顶层调用 `useXxxStore()`（SSR / 启动顺序易踩坑）；在 setup / 函数内调用
+
+## Store 边界
+
+- 跨组件、跨路由、需要持久或全局共享的状态 → Pinia
+- 仅单页/单组件的 UI 临时状态 → 本地 `ref` / composable，不要塞进全局 store
+- Store 间可互相 `useOtherStore()`，避免循环依赖；跨域协调优先明确的 action，而非互相偷改 state
+
+## 持久化
+
+- 需要落盘时用项目已有方案（如 `pinia-plugin-persistedstate`）或在 action 内显式读写 `localStorage`
+- 只持久化必要字段（如 token），不要整 store 无差别 dump
+- 敏感信息评估是否应持久化
+
+## 常见模式（按需）
+
+| 模式 | 典型 state | 注意 |
+|------|------------|------|
+| 会话 / 用户 | user、token、permissions | 登录态与权限集中管理 |
+| 列表资源 | list、total、loading、current | 增删改后同步本地 list 或重新 fetch |
+| UI 全局 | sidebar、theme、全局 loading map | 勿把业务数据塞进 UI store |
+
+## 测试
+
+- 为关键 action / getter 写单元测试；覆盖成功、失败与边界

@@ -1,0 +1,34 @@
+---
+description: 前端文件/目录命名与项目结构约定
+globs: "**/*.{vue,ts,tsx,js,jsx,scss,css}"
+alwaysApply: false
+---
+
+# 命名与目录规范
+
+来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+
+## 大小写
+
+| 场景 | 风格 |
+|------|------|
+| Vue 组件、类、接口、类型 | PascalCase |
+| 变量、函数、方法、实例 | camelCase |
+| 普通文件/文件夹、CSS 类、HTML 属性 | kebab-case |
+| 常量 | UPPER_CASE / UPPER_SNAKE_CASE |
+
+注意：Vue SFC 文件名用 **PascalCase**（如 `UserProfile.vue`）；普通 JS/TS/样式文件用 **kebab-case**（如 `date-utils.ts`、`user-api.ts`）。
+
+## 组件分类
+
+- 基础：`src/components/base/BaseButton.vue`
+- 业务：`src/components/business/...`
+- 布局：`src/components/layout/AppHeader.vue`
+- 页面：`src/views/<domain>/UserList.vue`
+- 测试：同目录 `__tests__/UserProfile.spec.js`
+
+## 主要目录
+
+`assets` / `components` / `views` / `layouts` / `router` / `store` / `utils` / `api` / `hooks` / `types` / `styles`
+
+原则：命名清晰、少用冷门缩写；新文件跟随现有项目约定。

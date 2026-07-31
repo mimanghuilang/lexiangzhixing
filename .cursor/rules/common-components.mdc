@@ -1,0 +1,63 @@
+---
+description: 通用 / 公共组件使用约定与最佳实践
+globs: "**/*.{vue,ts,tsx}"
+alwaysApply: false
+---
+
+# 通用组件使用约定
+
+来源参考：mall-html 通用组件实践；目录约定对齐本仓库 `frontend-naming` / Vue 架构规范。
+
+## 优先复用
+
+- 实现表单、弹窗、表格、筛选、上传、步骤条等能力前，先查项目已有公共组件（如 `src/components/common/`、`src/components/base/`、`src/components/ui/`）
+- 有现成组件 → **直接复用**，不要平行再写一套
+- 无现成组件 → 按业务抽到 `common` / `base`，再在页面使用；页面内不要堆大段可复用 UI
+
+## 目录约定
+
+| 目录 | 用途 |
+|------|------|
+| `components/base` 或 `components/ui` | 原子/基础控件（Button、Input、Modal 壳） |
+| `components/common` | 与业务无关的组合能力（配置表单、表格容器、筛选条） |
+| `components/business` | 绑定具体业务域的组件 |
+| `components/layout` | 布局壳（Header、Sidebar） |
+
+具体以当前项目现有目录为准；新建时跟随项目已有结构。
+
+## 使用最佳实践
+
+### 类型安全
+
+- 为配置、列定义、筛选项等写明确 TypeScript 类型；禁止 `any` 或省略类型
+- Props / Emits / 插槽入参尽量有类型
+
+### 配置管理
+
+- 静态列/字段配置用普通常量，不要包一层无意义的 `computed`
+- 依赖响应式状态的配置再用 `computed`
+
+### 逻辑复用
+
+- 列表页的加载、筛选、分页等抽到 composable（如 `useXxxList`），页面只做组装
+- 复杂表单/弹窗逻辑封装后复用，避免在多个 view 复制粘贴
+
+### 插槽与展示
+
+- 简单文本转换优先用 `formatter` / 计算字段
+- 复杂 UI（标签、多按钮、嵌套组件）再用插槽自定义
+
+### 错误与反馈
+
+- 数据请求失败要有明确提示路径（统一 toast / message），不要静默失败
+- API 适配层负责把后端响应转成组件约定的数据结构
+
+### 性能
+
+- 长文本列开启省略 + tooltip（若组件支持）
+- 大表操作列等可考虑固定列；避免在模板里对整表做重计算
+
+## 与编写规范的关系
+
+- 组件内部写法仍遵守 `vue-component-standards`、`typescript-standards`、`scss-standards`
+- 本规则只管「何时用公共组件、怎么用」；**开发/封装组件**见 `vue-component-standards`

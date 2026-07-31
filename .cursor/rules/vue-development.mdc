@@ -1,0 +1,63 @@
+---
+description: Vue 3 开发总览（API / 路由 / 索引到专项规范）
+globs: "**/*.{vue,ts,tsx}"
+alwaysApply: false
+---
+
+# Vue 3 开发规范
+
+技术栈基线见 `frontend-tech-stack`。组件 / 样式 / 状态 / 性能等以专项规则为准，本文件补 API、路由与总索引。
+
+## 专项规则索引
+
+| 主题 | 规则 |
+|------|------|
+| 组件编写 | `vue-component-standards` |
+| 公共组件使用 | `common-components` |
+| TypeScript | `typescript-standards` |
+| SCSS | `scss-standards` |
+| Pinia | `state-management` |
+| 命名与目录 | `frontend-naming` |
+| 性能 | `frontend-performance` |
+
+细节实现可配合对应 skill（如 `vue-core`、`vue-pinia`、`vue-axios`、`vue-router`）。
+
+## HTTP API
+
+- 优先复用项目已有 API 模块（常见于 `src/api/` 或 `src/apis/`）中的封装方法；**不要在 `.vue` 里直接调 axios**
+- 以当前项目约定的请求封装为准（如 `httpGet` / `httpPost` 或 typed API module）
+- 常见业务响应形态（若项目已统一则遵循；新建接口对齐此结构）：
+
+```json
+{
+  "result": {
+    "code": 0,
+    "msg": "提示文案"
+  },
+  "data": {}
+}
+```
+
+- `result.code === 0` → 成功，使用 `data`
+- 非 0 → 用 `result.msg` 做提示，不按成功数据继续业务
+- 响应与错误处理尽量落在 API / 拦截器层，页面只处理业务分支
+
+## 路由
+
+- 配置放 `src/router/`；路由组件懒加载：`() => import('@/views/...')`
+- 用 TypeScript 描述路由 meta（标题、鉴权等）
+- 认证 / 权限用全局守卫；单页特殊逻辑可用 `beforeEnter`
+- 更多见 skill `vue-router`
+
+## UI 库
+
+- 按项目选用（自研 / Element Plus / Vant），见 `frontend-tech-stack`
+- 能自动导入则不手写组件 import；图标等需显式导入时按项目现有写法
+- 主题与样式优先改 CSS 变量；避免大面积覆盖内部类名（见 `scss-standards`）
+- 表单校验跟所用 UI 库的 Form / rules 类型，不要发明平行校验体系
+
+## Composition API
+
+- 一律 `<script setup lang="ts">` + Composition API（见 `vue-component-standards`）
+- `ref` / `reactive` 管状态，`computed` 派生，`watch` / `watchEffect` 监听
+- 跨页共享状态用 Pinia（`state-management`），单页临时状态留在组件或 composable

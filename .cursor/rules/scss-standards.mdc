@@ -1,0 +1,37 @@
+---
+description: CSS / SCSS 命名、结构与体量规范
+globs: "**/*.{scss,css,vue}"
+alwaysApply: false
+---
+
+# CSS / SCSS 规范
+
+来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+
+## 命名
+
+使用 [BEM](https://getbem.com/)：`block__element--modifier`
+
+```scss
+.user-card {}
+.user-card__title {}
+.user-card__title--highlight {}
+```
+
+## 体量
+
+- 单文件建议 ≤200 行；最大不超过 500 行
+- 过大按功能/组件拆分（如 `button.scss`、`modal.scss`）
+
+## 结构
+
+- 属性书写保持统一顺序（定位 → 盒模型 → 排版 → 视觉 → 其他）
+- 选择器嵌套不超过 3 层，避免低效选择器
+- 常用色值/间距/圆角用变量；可复用布局抽 mixin
+- 优先复用项目 / UI 库 CSS 变量（如 `--el-*`），避免硬编码主题色
+- 组件内可再包一层组件级变量（如 `--component-bg-color`）便于主题定制
+- 扩展第三方组件内部样式用 `:deep(...)`，范围尽量小
+- 全局样式放 `src/styles/`（`variables` / `mixins` / `base` / `components`）
+- 组件样式优先 `scoped` + `lang="scss"`
+
+重要样式区块加简短注释说明用途。

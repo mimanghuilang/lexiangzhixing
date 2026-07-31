@@ -1,0 +1,97 @@
+---
+description: Vue 3 + TypeScript 组件编写规范
+globs: "**/*.vue"
+alwaysApply: false
+---
+
+# Vue + TS 组件规范
+
+来源：[前端团队研发规范](http://wiki.up366.com:8090/pages/viewpage.action?pageId=78790530)
+
+## 设计原则
+
+- 单一职责：一个组件只做一件事
+- 通用组件高度可配置；业务组件绑定领域，不硬塞无关能力
+- 结构清晰、易测；合理使用 Vue 3 性能特性（见 `frontend-performance`）
+
+## 结构与命名
+
+- 顺序：`template` → `script` → `style`
+- 组件名 PascalCase，与文件名一致（`UserProfile.vue`）；模板中亦用 PascalCase（`<UserProfile />`）
+- `<script setup lang="ts">`；样式优先 `<style scoped lang="scss">`
+- 目录分类见 `frontend-naming` / `common-components`；页面组件放 `views/`
+- `<script setup>` 内建议顺序：导入 → 类型 → composables / store → props·emits → 响应式状态 → computed → methods → 生命周期
+
+## 文件体量
+
+- 优秀：≤300 行；良好：300–500；警告：500–1000（需审查）；>1000 必须拆分
+- 超过约 300 行应考虑拆分；复杂逻辑抽到 `hooks/` / `composables/`
+
+## 模板
+
+```vue
+<!-- ❌ 模板里做复杂计算/拼接 -->
+{{ user.firstName + ' ' + user.lastName }}
+
+<!-- ✅ 用 computed -->
+{{ fullUserName }}
+```
+
+- 禁止模板复杂表达式；`v-if` 嵌套不超过 3 层
+- 条件渲染优先 `v-if`（需要频繁切换保留 DOM 时再用 `v-show`）
+- 列表必须提供稳定唯一 `:key`；复杂列表/条件渲染拆成子组件
+- 模板优先语义化 HTML 标签
+
+## Props / Emits
+
+明确 `type` / `required` / `default`，必要时 `validator`；优先 TypeScript 接口定义 props；`withDefaults` 设默认值。
+
+```ts
+interface Props {
+  title: string
+  size?: 'small' | 'medium' | 'large'
+  count?: number
+}
+const props = withDefaults(defineProps<Props>(), {
+  size: 'medium',
+  count: 0,
+})
+
+interface Emits {
+  close: []
+  change: [value: string]
+  update: [field: string, value: string]
+}
+const emit = defineEmits<Emits>()
+```
+
+## 插槽
+
+- 默认插槽放主体内容；具名插槽拆分 header / footer 等区域
+- 需要向父组件回传数据时用作用域插槽
+- 用 `v-if="$slots.xxx"` 避免空插槽占位
+
+## 脚本组织
+
+- 导入分组：第三方 → `type` 导入 → 内部别名 → 相对路径
+- 响应式用 `ref` / `reactive`；派生状态用 `computed`；事件处理用箭头函数
+- 组合式函数命名以 `use` 开头，对外返回只读或最小必要 API
+- 透传属性时谨慎使用 `v-bind="$attrs"`，避免吞掉本组件已声明的 props
+
+## 样式（组件内）
+
+- BEM + 组件级 CSS 变量支持主题（具体见 `scss-standards`）
+- 为 disabled / loading 等状态提供 modifier（如 `--disabled`、`--loading`）
+- 扩展 UI 库组件：优先改其 CSS 变量；必须改内部结构时用 `:deep(...)`
+- 需要时补移动端断点样式
+
+## 文档与测试
+
+- 重要/通用组件写 JSDoc，含简要 `@description` 与 `@example`
+- 通用组件建议配单元测试（Vitest + Vue Test Utils）：渲染、关键 props、关键关键事件
+- 测试文件放组件同目录 `__tests__/` 或项目既有测试目录约定
+
+## 组织
+
+- 单一职责；相关组件同目录，目录提供 `index.ts` 导出
+- 参考：[Vue Style Guide](https://vuejs.org/style-guide/)
